@@ -7,123 +7,309 @@
 <meta name="description" content="Build a winter fair on a frozen river. Fires and crowds bring in the money, and the same fires and crowds melt the ice beneath them.">
 <meta property="og:title" content="Frost Fair">
 <meta property="og:description" content="Build a winter fair on a frozen river. Every fire earns. Every fire melts.">
-<meta property="og:image" content="img/fair.jpg">
+<meta property="og:image" content="https://frostfair.olmibytes.se/img/fair.jpg">
+<script>document.documentElement.classList.add("js")</script>
 <style>
-/* The one place colours, type and spacing are set. The words come from docs/store-page.md. */
-:root { --night: #0a1228; --ice: #16264a; --cream: #fff6e4; --amber: #ffd9a0; --mist: #c9d3e6; --line: rgba(255, 217, 160, .35); --wide: 1040px; --gap: clamp(20px, 4vw, 44px); }
-@font-face { font-family: "PT Serif"; src: url(fonts/PT_Serif-Web-Regular.ttf); font-weight: 400; font-display: swap; }
-@font-face { font-family: "PT Serif"; src: url(fonts/PT_Serif-Web-Bold.ttf); font-weight: 700; font-display: swap; }
+/* The one place colours, type, spacing and motion are set. The words come from docs/store-page.md in the game's repository. */
+:root {
+  /* colour */
+  --night: #0a1228; --ice: #16264a; --cream: #fff6e4; --amber: #ffd9a0; --ember: #ffb057; --mist: #c9d3e6; --white: #fff;
+  --line: color-mix(in srgb, var(--amber) 28%, transparent);
+  --line-lit: color-mix(in srgb, var(--amber) 75%, transparent);
+  --glow: color-mix(in srgb, var(--ember) 20%, transparent);
+  --veil-top: color-mix(in srgb, var(--night) 5%, transparent);
+  --veil-mid: color-mix(in srgb, var(--night) 22%, transparent);
+  --veil-low: color-mix(in srgb, var(--night) 68%, transparent);
+  --shade: color-mix(in srgb, var(--night) 85%, transparent);
+  --panel: color-mix(in srgb, var(--ice) 70%, var(--night));
+  --flake: color-mix(in srgb, var(--white) 70%, transparent);
+  /* type */
+  --font: "PT Serif", Georgia, serif;
+  --t-small: 15px;
+  --t-body: clamp(17px, 15px + .45vw, 19px);
+  --t-quote: clamp(18px, 16px + .5vw, 21px);
+  --t-lead: clamp(21px, 15px + 1.5vw, 30px);
+  --t-h3: clamp(22px, 19px + .6vw, 26px);
+  --t-h2: clamp(30px, 21px + 2.2vw, 46px);
+  --t-num: clamp(46px, 28px + 4.4vw, 78px);
+  --t-h1: clamp(52px, 14.5vw, 128px);
+  --lh-tight: 1.05; --lh-snug: 1.3; --lh-body: 1.6;
+  --track: .14em;
+  /* space and size */
+  --s-1: 6px; --s-2: 10px; --s-3: 16px; --s-4: 24px; --s-5: 32px;
+  --gap: clamp(20px, 4vw, 44px);
+  --section: clamp(56px, 9vw, 116px);
+  --wide: 1080px; --text: 33em; --lead-w: 19em;
+  --hero-h: min(94svh, 900px);
+  --film-w: 330px; --film-shape: 9 / 16; --shot-shape: 9 / 14; --view-shape: 16 / 9;
+  --portrait: 76px; --hero-focus: 50%; --hero-focus-phone: 40%; --shot-phone: 68vw; --dot: 7px;
+  --r-s: 10px; --r-m: 16px; --r-l: 22px;
+  --hair: 1px;
+  --shadow-text: 0 2px 6px var(--shade), 0 4px 34px var(--shade);
+  --shadow-glow: 0 0 60px var(--glow);
+  --shadow-lift: 0 18px 44px var(--shade), 0 0 0 var(--hair) var(--line-lit), var(--shadow-glow);
+  /* motion */
+  --d-fast: .3s; --d-rise: .9s; --d-drift: 40s; --d-pulse: 3.4s; --d-sway: 11s;
+  --d-snow-near: 13s; --d-snow-far: 24s;
+  --stagger: 110ms;
+  --ease-out: cubic-bezier(.2, .7, .2, 1); --ease-soft: ease-in-out; --ease-even: linear;
+  --rise: 26px; --lift: -5px; --zoom: 1.045;
+  --drift-zoom: 1.09; --drift-x: -1.5%; --drift-y: -1.2%; --parallax: .22;
+  --sway: 26px; --tile-near: 460px; --tile-far: 300px; --flake-near: 1.5px; --flake-far: .9px; --flake-soft: .8px; --far-fade: .6;
+  --pulse-low: .45; --pulse-grow: 1.35;
+}
+@font-face { font-family: "PT Serif"; src: url(fonts/PT_Serif-Web-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "PT Serif"; src: url(fonts/PT_Serif-Web-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--night); color: var(--cream); font: 400 19px/1.55 "PT Serif", Georgia, serif; }
-h1, h2, h3 { font-weight: 700; line-height: 1.1; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--night); color: var(--cream); font: 400 var(--t-body)/var(--lh-body) var(--font); overflow-x: hidden; }
+h1, h2, h3 { font-weight: 700; line-height: var(--lh-tight); margin: 0; text-wrap: balance; }
 p { margin: 0 0 1em; }
+p:last-child { margin-bottom: 0; }
+img, video { display: block; max-width: 100%; height: auto; }
 .wrap { max-width: var(--wide); margin: 0 auto; padding: 0 var(--gap); }
-.hero { position: relative; min-height: 92vh; display: grid; align-items: end; background: var(--night) url(img/fair.jpg) center / cover no-repeat; }
-.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 18, 40, .15) 0%, rgba(10, 18, 40, .55) 55%, var(--night) 100%); }
-.hero .wrap { position: relative; width: 100%; padding-bottom: calc(var(--gap) * 1.5); }
-.tag { color: var(--mist); letter-spacing: .14em; text-transform: uppercase; font-size: 15px; }
-h1 { font-size: clamp(58px, 12vw, 132px); margin: 10px 0 14px; text-shadow: 0 4px 24px rgba(8, 16, 36, .9); }
-.lead { font-size: clamp(22px, 3.2vw, 30px); color: var(--amber); max-width: 21em; line-height: 1.3; }
-.soon { display: inline-block; margin-top: 18px; padding: 12px 22px; border: 2px solid var(--amber); border-radius: 14px; color: var(--cream); background: rgba(10, 18, 40, .7); }
-section { padding: calc(var(--gap) * 1.6) 0; }
-h2 { font-size: clamp(30px, 5vw, 46px); margin-bottom: 18px; }
-.two { display: grid; grid-template-columns: 1.15fr .85fr; gap: var(--gap); align-items: center; }
-.film video { width: 100%; max-width: 380px; border-radius: 22px; border: 2px solid var(--line); display: block; margin: 0 auto; background: #000; }
-.olle { display: flex; gap: 16px; align-items: center; margin-top: 22px; padding: 14px 18px 14px 14px; background: var(--ice); border-radius: 18px; max-width: 30em; }
-.olle img { width: 84px; border-radius: 10px; }
-.olle small { display: block; color: var(--amber); }
-.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap); }
-.card { background: var(--ice); border: 1px solid var(--line); border-radius: 20px; padding: 26px 28px; }
-.card h3 { font-size: 25px; color: var(--amber); margin-bottom: 12px; }
-.card ul { margin: 0; padding-left: 1.1em; }
-.card li { margin-bottom: .5em; }
-.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.shots img { width: 100%; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); display: block; }
-.calm { text-align: center; max-width: 34em; margin: 0 auto; color: var(--mist); }
-.calm h2 { color: var(--cream); }
-@media (max-width: 760px) { .two, .grid { grid-template-columns: 1fr; } .shots { grid-template-columns: repeat(2, 1fr); } .shots img:last-child { display: none; } }
+section { padding: var(--section) 0 0; }
+h2 { font-size: var(--t-h2); margin-bottom: var(--s-4); }
+.label { color: var(--mist); letter-spacing: var(--track); text-transform: uppercase; font-size: var(--t-small); }
+
+/* hero */
+.hero { position: relative; min-height: var(--hero-h); display: grid; align-items: end; overflow: hidden; }
+.hero-pic, .hero .hero-pic img, .veil { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-pic img { object-fit: cover; object-position: var(--hero-focus) 50%; animation: drift var(--d-drift) var(--ease-soft) infinite alternate; }
+.veil { background: linear-gradient(180deg, var(--veil-top) 0%, var(--veil-mid) 45%, var(--veil-low) 80%, var(--night) 100%); }
+.hero .wrap { position: relative; width: 100%; padding-bottom: var(--gap); }
+h1 { font-size: var(--t-h1); margin: var(--s-2) 0 var(--s-3); text-shadow: var(--shadow-text); }
+.lead { font-size: var(--t-lead); color: var(--amber); max-width: var(--lead-w); line-height: var(--lh-snug); text-shadow: var(--shadow-text); text-wrap: balance; }
+.soon { display: flex; align-items: center; gap: var(--s-2); margin-top: var(--s-4); color: var(--cream); }
+.soon::before { content: ""; flex: none; width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--ember); box-shadow: 0 0 var(--s-3) var(--ember); animation: pulse var(--d-pulse) var(--ease-soft) infinite alternate; }
+
+.snow { position: absolute; inset: 0 calc(var(--sway) * -1); pointer-events: none; animation: sway var(--d-sway) var(--ease-soft) infinite alternate; }
+.snow::before, .snow::after { content: ""; position: absolute; inset: calc(var(--tile) * -1) 0 0; background-size: var(--tile) var(--tile); animation: fall var(--d) var(--ease-even) infinite;
+  background-image:
+    radial-gradient(circle at 8% 12%, var(--flake) var(--size), transparent calc(var(--size) + var(--flake-soft))),
+    radial-gradient(circle at 27% 71%, var(--flake) var(--size), transparent calc(var(--size) + var(--flake-soft))),
+    radial-gradient(circle at 44% 33%, var(--flake) var(--size), transparent calc(var(--size) + var(--flake-soft))),
+    radial-gradient(circle at 59% 88%, var(--flake) var(--size), transparent calc(var(--size) + var(--flake-soft))),
+    radial-gradient(circle at 73% 19%, var(--flake) var(--size), transparent calc(var(--size) + var(--flake-soft))),
+    radial-gradient(circle at 91% 55%, var(--flake) var(--size), transparent calc(var(--size) + var(--flake-soft))); }
+.snow::before { --tile: var(--tile-far); --size: var(--flake-far); --d: var(--d-snow-far); opacity: var(--far-fade); }
+.snow::after { --tile: var(--tile-near); --size: var(--flake-near); --d: var(--d-snow-near); }
+.hero.away * , .hero.away *::before, .hero.away *::after { animation-play-state: paused; }
+
+@keyframes drift { to { transform: scale(var(--drift-zoom)) translate(var(--drift-x), var(--drift-y)); } }
+@keyframes fall { to { transform: translate3d(0, var(--tile), 0); } }
+@keyframes sway { to { transform: translate3d(var(--sway), 0, 0); } }
+@keyframes pulse { from { opacity: var(--pulse-low); } to { opacity: 1; transform: scale(var(--pulse-grow)); } }
+
+/* the question, the film */
+.two { display: grid; grid-template-columns: 1.2fr .8fr; gap: var(--gap); align-items: center; }
+.two p { max-width: var(--text); }
+.olle { display: flex; gap: var(--s-3); align-items: center; margin: var(--s-5) 0 0; padding-left: var(--s-3); border-left: var(--hair) solid var(--line-lit); font-size: var(--t-quote); line-height: var(--lh-snug); }
+.olle img { width: var(--portrait); border-radius: var(--r-s); }
+.olle figcaption { color: var(--amber); font-size: var(--t-small); margin-top: var(--s-1); }
+figure { margin: 0; }
+.film { width: 100%; max-width: var(--film-w); margin: 0 auto; }
+.film video { width: 100%; aspect-ratio: var(--film-shape); object-fit: cover; background: var(--ice); }
+.frame { overflow: hidden; border-radius: var(--r-m); border: var(--hair) solid var(--line); background: var(--ice); transition: border-color var(--d-fast) var(--ease-out), box-shadow var(--d-fast) var(--ease-out); }
+.film .frame { border-radius: var(--r-l); }
+.frame img { width: 100%; object-fit: cover; transition: transform var(--d-rise) var(--ease-out); }
+figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--lh-snug); margin-top: var(--s-2); }
+
+/* the counts */
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); margin: 0; padding: var(--s-5) 0; border-block: var(--hair) solid var(--line); text-align: center; }
+.facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.facts dd { margin: 0; font-size: var(--t-num); font-weight: 700; line-height: var(--lh-tight); color: var(--amber); }
+.facts dt { color: var(--mist); line-height: var(--lh-snug); margin-top: var(--s-1); }
+
+/* pictures */
+.view img { aspect-ratio: var(--view-shape); }
+.view figcaption, .shots figcaption { text-align: center; }
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); padding-top: var(--s-5); }
+.shots img { aspect-ratio: var(--shot-shape); }
+
+/* the four cards */
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-4); }
+.card { background: var(--panel); border: var(--hair) solid var(--line); border-radius: var(--r-l); padding: var(--s-5); transition: transform var(--d-fast) var(--ease-out), box-shadow var(--d-fast) var(--ease-out), opacity var(--d-rise) var(--ease-out); }
+.card h3 { font-size: var(--t-h3); color: var(--amber); margin-bottom: var(--s-3); }
+.card ul { margin: 0; padding: 0; list-style: none; }
+.card li { position: relative; padding-left: var(--s-4); margin-top: var(--s-2); }
+.card li::before { content: ""; position: absolute; left: 0; top: calc(var(--lh-body) * .5em - var(--dot) * .5); width: var(--dot); height: var(--dot); background: var(--ember); transform: rotate(45deg); }
+
+/* the last word */
+.calm { text-align: center; padding-bottom: var(--section); }
+.calm .wrap > * { max-width: var(--text); margin-inline: auto; }
+.calm p { color: var(--mist); }
+.calm .soon { justify-content: center; margin-top: var(--s-5); }
+
+@media (hover: hover) {
+  .card:hover { transform: translateY(var(--lift)); box-shadow: var(--shadow-lift); }
+  .frame:hover { border-color: var(--line-lit); box-shadow: var(--shadow-glow); }
+  .frame:hover img { transform: scale(var(--zoom)); }
+}
+
+/* sections rise in as they come into view; without scripts they are simply there */
+.js .reveal { opacity: 0; transform: translateY(var(--rise)); transition: opacity var(--d-rise) var(--ease-out), transform var(--d-rise) var(--ease-out); transition-delay: calc(var(--i, 0) * var(--stagger)); }
+.js .reveal.in { opacity: 1; transform: none; }
+.js .card.reveal.in { transition: transform var(--d-fast) var(--ease-out), box-shadow var(--d-fast) var(--ease-out); }
+.reveal:nth-child(2) { --i: 1; } .reveal:nth-child(3) { --i: 2; } .reveal:nth-child(4) { --i: 3; }
+
+@media (max-width: 760px) {
+  .hero-pic img { object-position: var(--hero-focus-phone) 50%; }
+  .two, .grid { grid-template-columns: 1fr; }
+  .film { margin-top: var(--s-4); }
+  .facts { grid-template-columns: repeat(2, 1fr); row-gap: var(--s-5); }
+  .card { padding: var(--s-4); }
+  .shots { max-width: none; padding-inline: var(--gap); grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: var(--shot-phone); gap: var(--s-3); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gap); scrollbar-width: none; }
+  .shots figure { scroll-snap-align: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+  .hero-pic img, .soon::before { animation: none; }
+  .js .reveal { opacity: 1; transform: none; }
+  *, *::before, *::after { transition: none !important; }
+}
 </style>
 </head>
 <body>
 
 <header class="hero">
+  <div class="hero-pic"><img src="img/fair.jpg" srcset="img/fair-960.jpg 960w, img/fair.jpg 1920w" sizes="100vw" alt="A winter fair at dusk on a frozen river: a carousel, stalls and guests warming at fires" fetchpriority="high"></div>
+  <div class="veil"></div>
+  <div class="snow" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="tag">A game in the making</div>
+    <div class="label">A game in the making</div>
     <h1>Frost Fair</h1>
     <p class="lead">Build a winter fair on a frozen river. Every fire earns. Every fire melts.</p>
-    <span class="soon">Coming to Steam for PC and Mac</span>
+    <div class="soon">Coming to Steam for PC and Mac</div>
   </div>
 </header>
 
 <section>
   <div class="wrap two">
-    <div>
+    <div class="reveal">
       <h2>How much dare you put on the river tonight?</h2>
       <p>You have a frozen river, a debt, and ten nights until the first payment. Put up a gingerbread stall and a brazier, open the gates, and watch the town walk out onto the ice.</p>
       <p>Guests pay more beside a fire. They stay longer when they are warm. And all night, under their boots, the ice gets thinner.</p>
-      <div class="olle">
-        <img src="img/olle.png" alt="Olle, the showman">
-        <div>“It went down to applause. Mostly mine.”<small>Olle, showman</small></div>
-      </div>
+      <p>Pay off the lender in three winters, and decide each night how much warmth the river can bear.</p>
+      <figure class="olle">
+        <img src="img/olle.png" alt="Olle, the showman" width="400" height="432" loading="lazy">
+        <div>“It went down to applause. Mostly mine.”<figcaption>Olle, showman</figcaption></div>
+      </figure>
     </div>
-    <div class="film">
-      <video src="img/wheel.mp4" poster="img/wheel.jpg" controls playsinline preload="none"></video>
-    </div>
+    <figure class="film reveal">
+      <div class="frame"><video src="img/wheel.mp4" poster="img/wheel.jpg" controls playsinline preload="none"></video></div>
+      <figcaption>The big wheel: the star of the fair, and very slow to save.</figcaption>
+    </figure>
   </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <dl class="facts reveal">
+      <div><dt>stalls, rides and ornaments</dt><dd>21</dd></div>
+      <div><dt>visits from the townsfolk</dt><dd>65</dd></div>
+      <div><dt>crew to hire</dt><dd>5</dd></div>
+      <div><dt>rivers to settle on</dt><dd>5</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <figure class="wrap view reveal">
+    <div class="frame"><img src="img/river.jpg" srcset="img/river-960.jpg 960w, img/river.jpg 1920w" sizes="(max-width: 1080px) 100vw, 1000px" alt="The whole fair from above at night: a dance floor, a carousel, a big wheel, a sauna and stalls, with guests gathered round the fires" width="1920" height="1080" loading="lazy"></div>
+    <figcaption>A full fair on a cold night. Every fire draws a crowd.</figcaption>
+  </figure>
 </section>
 
 <section>
   <div class="wrap grid">
-    <div class="card">
+    <div class="card reveal">
       <h3>Build a fair worth walking out to</h3>
       <ul>
-        <li>21 stalls, rides and ornaments, from an almond cart to a big wheel that is the star of the fair and very slow to save.</li>
-        <li>Each has a weight, a heat and a reason: the sauna is the hottest thing on the river, planks spread the load.</li>
-        <li>You choose what opens next. Nothing is ever locked away for good.</li>
+        <li>From an almond cart to a big wheel.</li>
+        <li>Everything has a weight and a heat. The sauna is the hottest thing on the river, the ice slide gives no heat at all, and planks spread the load.</li>
+        <li>You choose what opens next. Nothing is locked away for good.</li>
       </ul>
     </div>
-    <div class="card">
+    <div class="card reveal">
       <h3>Read the ice</h3>
       <ul>
         <li>Pale ice is strong, dark ice is tired. It rests at night, and it remembers what you melted.</li>
-        <li>Stoke the fires up for a richer evening or bank them down to embers.</li>
-        <li>When the river does break up, send the sleds and choose what to save.</li>
+        <li>Stoke the fires for a richer evening, or bank them down to embers.</li>
+        <li>Light one more candle on a good night: more guests, more money, three times the melting.</li>
+        <li>When the river breaks up, send the sleds and choose what to save.</li>
       </ul>
     </div>
-    <div class="card">
+    <div class="card reveal">
       <h3>People knock at your door</h3>
       <ul>
-        <li>65 visits from the people of the town, each with something to ask or offer. What you answer comes back, nights later.</li>
-        <li>Five crew to hire, each good at one thing, each happier on the right ride.</li>
+        <li>The fiddler from upriver, Captain Storm, Madame Zora, the inspector: each has something to ask or offer.</li>
+        <li>What you answer comes back, nights later.</li>
+        <li>Each of the crew is good at one thing, and happier on the right ride.</li>
         <li>Maren walks you through your first winter, one thing at a time.</li>
       </ul>
     </div>
-    <div class="card">
+    <div class="card reveal">
       <h3>No two winters alike</h3>
       <ul>
         <li>Three winters of debt, then as many more as your fair survives.</li>
         <li>Hard frost, a mild winter, a lantern fête, an early spring: each asks for a different fair.</li>
-        <li>Five rivers to settle on, from a calm one to learn on to a bitter one where guests freeze fast.</li>
+        <li>Learn on a calm river. Move on to a bitter one where guests freeze fast, or a free fair with no lender at all.</li>
+        <li>Once the debt is safe, wager the evening on a grand night and win inventions to keep.</li>
       </ul>
     </div>
   </div>
 </section>
 
 <section>
+  <figure class="wrap view reveal">
+    <div class="frame"><img src="img/ice.jpg" srcset="img/ice-960.jpg 960w, img/ice.jpg 1920w" sizes="(max-width: 1080px) 100vw, 1000px" alt="The same fair in the ice view: buildings drawn as pale outlines, the ice glowing red around the fires and the crowd" width="1920" height="1080" loading="lazy"></div>
+    <figcaption>The ice view. The danger, at a glance.</figcaption>
+  </figure>
   <div class="wrap shots">
-    <img src="img/carousel.jpg" alt="A carousel crowded with guests, fires burning around it" loading="lazy">
-    <img src="img/sauna.jpg" alt="A sauna on the ice with guests warming at a brazier" loading="lazy">
-    <img src="img/hole.jpg" alt="Guests standing round a hole in the ice where a ride used to be" loading="lazy">
+    <figure class="reveal">
+      <div class="frame"><img src="img/carousel.jpg" alt="A carousel crowded with guests, fires burning around it" width="720" height="1280" loading="lazy"></div>
+      <figcaption>Guests pay more beside a fire.</figcaption>
+    </figure>
+    <figure class="reveal">
+      <div class="frame"><img src="img/sauna.jpg" alt="A sauna on the ice with guests warming at a brazier" width="720" height="1280" loading="lazy"></div>
+      <figcaption>The sauna, the hottest thing on the river.</figcaption>
+    </figure>
+    <figure class="reveal">
+      <div class="frame"><img src="img/hole.jpg" alt="Guests standing round a hole in the ice, with fires still burning beside it" width="720" height="1280" loading="lazy"></div>
+      <figcaption>The ice remembers what you melted.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section>
-  <div class="wrap calm">
+<section class="calm">
+  <div class="wrap reveal">
     <h2>Take your time</h2>
-    <p>No timers that run while you are away, no daily rewards, no grinding. The game is saved every morning. Play with mouse and keys or with a controller, in English or Ukrainian.</p>
+    <p>No timers that run while you are away. No daily rewards. No grinding. The game is saved every morning.</p>
+    <p>Play with mouse and keys or with a controller, in English or Ukrainian, with text at three sizes.</p>
+    <div class="soon">Coming to Steam for PC and Mac</div>
   </div>
 </section>
 
-
+<script>
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rising = document.querySelectorAll(".reveal");
+  if (still || !("IntersectionObserver" in window)) { rising.forEach(e => e.classList.add("in")); return; }
+  const seen = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }));
+  rising.forEach(e => seen.observe(e));
+  // the hero picture trails a little behind the scroll, and rests when out of sight
+  const hero = document.querySelector(".hero"), pic = hero.querySelector(".hero-pic");
+  const slow = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--parallax"));
+  let waiting = false;
+  addEventListener("scroll", () => {
+    if (waiting) return; waiting = true;
+    requestAnimationFrame(() => { waiting = false; if (scrollY < hero.offsetHeight) pic.style.transform = `translate3d(0,${scrollY * slow}px,0)`; });
+  }, { passive: true });
+  new IntersectionObserver(([e]) => hero.classList.toggle("away", !e.isIntersecting)).observe(hero);
+})();
+</script>
 </body>
 </html>
