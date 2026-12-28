@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frost Fair: build a winter fair on thin ice</title>
+<meta name="description" content="Build a winter fair on a frozen river. Fires and crowds bring in the money, and the same fires and crowds melt the ice beneath them.">
+<meta property="og:title" content="Frost Fair">
+<meta property="og:description" content="Build a winter fair on a frozen river. Every fire earns. Every fire melts.">
+<meta property="og:image" content="img/fair.jpg">
+<style>
+/* The one place colours, type and spacing are set. The words come from docs/store-page.md. */
+:root { --night: #0a1228; --ice: #16264a; --cream: #fff6e4; --amber: #ffd9a0; --mist: #c9d3e6; --line: rgba(255, 217, 160, .35); --wide: 1040px; --gap: clamp(20px, 4vw, 44px); }
+@font-face { font-family: "PT Serif"; src: url(fonts/PT_Serif-Web-Regular.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: "PT Serif"; src: url(fonts/PT_Serif-Web-Bold.ttf); font-weight: 700; font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--night); color: var(--cream); font: 400 19px/1.55 "PT Serif", Georgia, serif; }
+h1, h2, h3 { font-weight: 700; line-height: 1.1; margin: 0; }
+p { margin: 0 0 1em; }
+.wrap { max-width: var(--wide); margin: 0 auto; padding: 0 var(--gap); }
+.hero { position: relative; min-height: 92vh; display: grid; align-items: end; background: var(--night) url(img/fair.jpg) center / cover no-repeat; }
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 18, 40, .15) 0%, rgba(10, 18, 40, .55) 55%, var(--night) 100%); }
+.hero .wrap { position: relative; width: 100%; padding-bottom: calc(var(--gap) * 1.5); }
+.tag { color: var(--mist); letter-spacing: .14em; text-transform: uppercase; font-size: 15px; }
+h1 { font-size: clamp(58px, 12vw, 132px); margin: 10px 0 14px; text-shadow: 0 4px 24px rgba(8, 16, 36, .9); }
+.lead { font-size: clamp(22px, 3.2vw, 30px); color: var(--amber); max-width: 21em; line-height: 1.3; }
+.soon { display: inline-block; margin-top: 18px; padding: 12px 22px; border: 2px solid var(--amber); border-radius: 14px; color: var(--cream); background: rgba(10, 18, 40, .7); }
+section { padding: calc(var(--gap) * 1.6) 0; }
+h2 { font-size: clamp(30px, 5vw, 46px); margin-bottom: 18px; }
+.two { display: grid; grid-template-columns: 1.15fr .85fr; gap: var(--gap); align-items: center; }
+.film video { width: 100%; max-width: 380px; border-radius: 22px; border: 2px solid var(--line); display: block; margin: 0 auto; background: #000; }
+.olle { display: flex; gap: 16px; align-items: center; margin-top: 22px; padding: 14px 18px 14px 14px; background: var(--ice); border-radius: 18px; max-width: 30em; }
+.olle img { width: 84px; border-radius: 10px; }
+.olle small { display: block; color: var(--amber); }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap); }
+.card { background: var(--ice); border: 1px solid var(--line); border-radius: 20px; padding: 26px 28px; }
+.card h3 { font-size: 25px; color: var(--amber); margin-bottom: 12px; }
+.card ul { margin: 0; padding-left: 1.1em; }
+.card li { margin-bottom: .5em; }
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.shots img { width: 100%; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); display: block; }
+.calm { text-align: center; max-width: 34em; margin: 0 auto; color: var(--mist); }
+.calm h2 { color: var(--cream); }
+@media (max-width: 760px) { .two, .grid { grid-template-columns: 1fr; } .shots { grid-template-columns: repeat(2, 1fr); } .shots img:last-child { display: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="tag">A game in the making</div>
+    <h1>Frost Fair</h1>
+    <p class="lead">Build a winter fair on a frozen river. Every fire earns. Every fire melts.</p>
+    <span class="soon">Coming to Steam for PC and Mac</span>
+  </div>
+</header>
+
+<section>
+  <div class="wrap two">
+    <div>
+      <h2>How much dare you put on the river tonight?</h2>
+      <p>You have a frozen river, a debt, and ten nights until the first payment. Put up a gingerbread stall and a brazier, open the gates, and watch the town walk out onto the ice.</p>
+      <p>Guests pay more beside a fire. They stay longer when they are warm. And all night, under their boots, the ice gets thinner.</p>
+      <div class="olle">
+        <img src="img/olle.png" alt="Olle, the showman">
+        <div>“It went down to applause. Mostly mine.”<small>Olle, showman</small></div>
+      </div>
+    </div>
+    <div class="film">
+      <video src="img/wheel.mp4" poster="img/wheel.jpg" controls playsinline preload="none"></video>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap grid">
+    <div class="card">
+      <h3>Build a fair worth walking out to</h3>
+      <ul>
+        <li>21 stalls, rides and ornaments, from an almond cart to a big wheel that is the star of the fair and very slow to save.</li>
+        <li>Each has a weight, a heat and a reason: the sauna is the hottest thing on the river, planks spread the load.</li>
+        <li>You choose what opens next. Nothing is ever locked away for good.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Read the ice</h3>
+      <ul>
+        <li>Pale ice is strong, dark ice is tired. It rests at night, and it remembers what you melted.</li>
+        <li>Stoke the fires up for a richer evening or bank them down to embers.</li>
+        <li>When the river does break up, send the sleds and choose what to save.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>People knock at your door</h3>
+      <ul>
+        <li>65 visits from the people of the town, each with something to ask or offer. What you answer comes back, nights later.</li>
+        <li>Five crew to hire, each good at one thing, each happier on the right ride.</li>
+        <li>Maren walks you through your first winter, one thing at a time.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>No two winters alike</h3>
+      <ul>
+        <li>Three winters of debt, then as many more as your fair survives.</li>
+        <li>Hard frost, a mild winter, a lantern fête, an early spring: each asks for a different fair.</li>
+        <li>Five rivers to settle on, from a calm one to learn on to a bitter one where guests freeze fast.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap shots">
+    <img src="img/carousel.jpg" alt="A carousel crowded with guests, fires burning around it" loading="lazy">
+    <img src="img/sauna.jpg" alt="A sauna on the ice with guests warming at a brazier" loading="lazy">
+    <img src="img/hole.jpg" alt="Guests standing round a hole in the ice where a ride used to be" loading="lazy">
+  </div>
+</section>
+
+<section>
+  <div class="wrap calm">
+    <h2>Take your time</h2>
+    <p>No timers that run while you are away, no daily rewards, no grinding. The game is saved every morning. Play with mouse and keys or with a controller, in English or Ukrainian.</p>
+  </div>
+</section>
+
+
+</body>
+</html>
