@@ -129,6 +129,7 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
 
 /* pictures */
 .view img { aspect-ratio: var(--view-shape); }
+.trailer video { width: 100%; aspect-ratio: var(--view-shape); background: var(--ice); }
 .view figcaption, .shots figcaption { text-align: center; }
 .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); padding-top: var(--s-5); }
 .shots img { aspect-ratio: var(--shot-shape); }
@@ -190,6 +191,13 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
     <div class="soon">Coming to Steam for PC and Mac</div>
   </div>
 </header>
+
+<section>
+  <figure class="wrap view trailer reveal" id="trailer">
+    <div class="frame"><video src="img/trailer.mp4" poster="img/trailer.jpg" width="1920" height="1080" controls playsinline preload="none" aria-label="The Frost Fair trailer"></video></div>
+    <figcaption>The trailer. 50 seconds, with sound.</figcaption>
+  </figure>
+</section>
 
 <section>
   <div class="wrap two">
