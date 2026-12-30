@@ -31,7 +31,7 @@ button { font: inherit; font-weight: 700; padding: 10px 20px; border: 0; border-
 </main>
 <script>
 // The links in the confirmation email open this page: #yes=token confirms at once, #no=token asks first.
-const LIST = "STEAM_LIST_URL";
+const LIST = "https://script.google.com/macros/s/AKfycbw4vJMGdduNuyuaz6QcieABTTc9-W0I-1twj0ttlRQASM-E6OogLFiNA5y33s4Fs0su1g/exec";
 const [what, token] = location.hash.slice(1).split("=");
 const $ = id => document.getElementById(id);
 const say = (title, text, button) => { $("title").textContent = title; $("text").textContent = text; $("go").hidden = !button; $("go").textContent = button ?? ""; };
