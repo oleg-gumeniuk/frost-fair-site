@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frost Fair: your place on the list</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "PT Serif"; src: url(fonts/PT_Serif-Web-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "PT Serif"; src: url(fonts/PT_Serif-Web-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+body { margin: 0; background: #0a1228; color: #fff6e4; font: 400 18px/1.6 "PT Serif", Georgia, serif; }
+main { max-width: 36em; margin: 0 auto; padding: 48px 24px 72px; }
+h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1.1; margin: 24px 0; }
+h2 { font-size: 23px; color: #ffd9a0; margin: 32px 0 6px; }
+p { margin: 0 0 1em; }
+a { color: #ffd9a0; }
+.when { color: #c9d3e6; font-size: 15px; }
+button { font: inherit; font-weight: 700; padding: 10px 20px; border: 0; border-radius: 10px; background: #ffb057; color: #0a1228; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <a href="./">Back to the fair</a>
+  <h1 id="title" aria-live="polite">One moment…</h1>
+  <p id="text"></p>
+  <button id="go" hidden></button>
+  <noscript><p>This page needs scripts to work. Turn them on, or write to <a href="mailto:hello@olmibytes.se">hello@olmibytes.se</a> and we will do it for you.</p></noscript>
+</main>
+<script>
+// The links in the confirmation email open this page: #yes=token confirms at once, #no=token asks first.
+const LIST = "https://script.google.com/macros/s/AKfycbw4vJMGdduNuyuaz6QcieABTTc9-W0I-1twj0ttlRQASM-E6OogLFiNA5y33s4Fs0su1g/exec";
+const [what, token] = location.hash.slice(1).split("=");
+const $ = id => document.getElementById(id);
+const say = (title, text, button) => { $("title").textContent = title; $("text").textContent = text; $("go").hidden = !button; $("go").textContent = button ?? ""; };
+const post = async () => (await (await fetch(LIST, { method: "POST", body: new URLSearchParams({ [what]: token }) })).json()).ok;
+const failed = () => say("That did not go through", "Please try again, or write to hello@olmibytes.se.", "Try again");
+async function yes() {
+  say("One moment…", "");
+  try {
+    if (await post()) say("You are on the list", "We will write when Frost Fair is on Steam.");
+    else say("This link no longer works", "The address was taken off the list, or the link is more than a month old. You are welcome to sign up again.");
+  } catch { failed(); }
+}
+async function no() {
+  say("One moment…", "");
+  try { if (!await post()) throw 0; say("You are off the list", "We have deleted your address."); } catch { failed(); }
+}
+if (!/^[0-9a-f]{32}$/.test(token ?? "") || !["yes", "no"].includes(what)) say("This link is not complete", "Please open it again from the email.");
+else if (what === "yes") { $("go").onclick = yes; yes(); }
+else { $("go").onclick = no; say("Leave the list?", "We will delete your address and not write again.", "Yes, take me off"); }
+</script>
+</body>
+</html>

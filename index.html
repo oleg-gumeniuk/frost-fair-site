@@ -213,12 +213,12 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
     <div class="label">A game in the making</div>
     <p class="lead">Build a winter fair on a frozen river. Every fire earns. Every fire melts.</p>
     <div class="soon">Coming to Steam for PC and Mac</div>
-    <form class="news" method="POST" action="https://frost-fair-signup.netlify.app/thanks">
-      <input type="hidden" name="form-name" value="steam-news">
+    <form class="news" method="POST" action="https://script.google.com/macros/s/AKfycbw4vJMGdduNuyuaz6QcieABTTc9-W0I-1twj0ttlRQASM-E6OogLFiNA5y33s4Fs0su1g/exec">
+      <input type="hidden" name="plain" value="1">
       <p class="trap"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
       <label for="mail-1">Tell me when it is on Steam</label>
       <div class="ask"><input id="mail-1" type="email" name="email" placeholder="Your email" required maxlength="254" autocomplete="email"><button>Tell me</button></div>
-      <p class="small">One email when the Steam page opens, one when the game is out. Nothing else. <a href="privacy.html">What we do with your address</a></p>
+      <p class="small">First an email to confirm your address. Then one when the Steam page opens, and one when the game is out. <a href="privacy.html">What we do with your address</a></p>
       <p class="said" role="status"></p>
     </form>
   </div>
@@ -364,12 +364,12 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
     <p>No timers that run while you are away. No daily rewards. No grinding. The game is saved every morning.</p>
     <p>Play with mouse and keys or with a controller, in English or Ukrainian, with text at three sizes.</p>
     <div class="soon">Coming to Steam for PC and Mac</div>
-    <form class="news" method="POST" action="https://frost-fair-signup.netlify.app/thanks">
-      <input type="hidden" name="form-name" value="steam-news">
+    <form class="news" method="POST" action="https://script.google.com/macros/s/AKfycbw4vJMGdduNuyuaz6QcieABTTc9-W0I-1twj0ttlRQASM-E6OogLFiNA5y33s4Fs0su1g/exec">
+      <input type="hidden" name="plain" value="1">
       <p class="trap"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
       <label for="mail-2">Tell me when it is on Steam</label>
       <div class="ask"><input id="mail-2" type="email" name="email" placeholder="Your email" required maxlength="254" autocomplete="email"><button>Tell me</button></div>
-      <p class="small">One email when the Steam page opens, one when the game is out. Nothing else. <a href="privacy.html">What we do with your address</a></p>
+      <p class="small">First an email to confirm your address. Then one when the Steam page opens, and one when the game is out. <a href="privacy.html">What we do with your address</a></p>
       <p class="said" role="status"></p>
     </form>
   </div>
@@ -378,15 +378,16 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
 <footer class="wrap small">Olmi Bytes AB · <a href="mailto:hello@olmibytes.se">hello@olmibytes.se</a> · <a href="privacy.html">Privacy</a><br>Steam is a trademark of Valve Corporation.</footer>
 
 <script>
-// the sign-up: without scripts the form still works and lands on a thank-you page
+// the sign-up goes to a Google Sheet, see steam-list; without scripts the form still works and shows a plain answer
 document.querySelectorAll(".news").forEach(form => form.addEventListener("submit", async e => {
   e.preventDefault();
   const said = form.querySelector(".said"), button = form.querySelector("button");
   button.disabled = true; said.textContent = "Sending…";
   try {
-    const answer = await fetch(form.action, { method: "POST", body: new URLSearchParams(new FormData(form)) });
-    if (!answer.ok) throw answer.status;
-    form.classList.add("done"); said.textContent = "You are on the list. We will write when Frost Fair is on Steam.";
+    const body = new URLSearchParams(new FormData(form)); body.delete("plain");
+    const answer = await fetch(form.action, { method: "POST", body });
+    if (!(await answer.json()).ok) throw 0;
+    form.classList.add("done"); said.textContent = "Almost there. We are sending you an email: click the link in it, and you are on the list. No email? Look in spam. On a busy day it can take until tomorrow.";
   } catch { said.textContent = "That did not go through. Please try again, or write to hello@olmibytes.se."; }
   button.disabled = false;
 }));
