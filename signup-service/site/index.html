@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Frost Fair: hear from us when it is on Steam</title>
+<style>body { margin: 0; min-height: 100vh; display: grid; place-content: center; padding: 24px; background: #0a1228; color: #fff6e4; font: 19px/1.6 Georgia, serif; } a { color: #ffd9a0; } input, button { font: inherit; padding: 10px 14px; } .trap { display: none; }</style>
+</head>
+<body>
+<!-- Netlify finds this form when the site is published. The form visitors use is on frostfair.olmibytes.se and must send the same field names. -->
+<form name="steam-news" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="website">
+  <h1>Tell me when it is on Steam</h1>
+  <p class="trap"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+  <p><label>Your email <input type="email" name="email" required maxlength="254" autocomplete="email"></label> <button>Tell me</button></p>
+  <p>One email when the Steam page opens, one when the game is out. <a href="https://frostfair.olmibytes.se/privacy.html">What we do with your address</a></p>
+</form>
+</body>
+</html>

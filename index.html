@@ -44,7 +44,7 @@
   --wide: 1080px; --text: 33em; --lead-w: 19em;
   --hero-h: min(94svh, 900px);
   --film-w: 330px; --film-shape: 9 / 16; --shot-shape: 9 / 14; --view-shape: 16 / 9;
-  --portrait: 76px; --sign-w: min(80vw, 540px); --hero-focus: 50%; --hero-focus-phone: 58%; --shot-phone: 68vw; --dot: 7px;
+  --news-w: 30em; --portrait: 76px; --sign-w: min(80vw, 540px); --hero-focus: 50%; --hero-focus-phone: 58%; --shot-phone: 68vw; --dot: 7px;
   --r-s: 10px; --r-m: 16px; --r-l: 22px;
   --hair: 1px;
   --shadow-text: 0 2px 6px var(--shade), 0 4px 34px var(--shade);
@@ -88,6 +88,25 @@ h2 { font-size: var(--t-h2); margin-bottom: var(--s-4); }
 .soon { display: flex; align-items: center; gap: var(--s-2); margin-top: var(--s-4); color: var(--cream); }
 .soon::before { content: ""; flex: none; width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--ember); box-shadow: 0 0 var(--s-3) var(--ember); animation: pulse var(--d-pulse) var(--ease-soft) infinite alternate; }
 
+/* the sign-up */
+.news { margin-top: var(--s-4); max-width: var(--news-w); }
+.news label { display: block; font-weight: 700; margin-bottom: var(--s-1); }
+.ask { display: flex; gap: var(--s-2); }
+.ask input, .ask button { font: inherit; border-radius: var(--r-s); padding: var(--s-2) var(--s-3); border: var(--hair) solid var(--line-lit); }
+.ask input { flex: 1; min-width: 0; background: var(--shade); color: var(--cream); }
+.ask input::placeholder { color: var(--mist); opacity: 1; }
+.ask button { flex: none; background: var(--ember); color: var(--night); font-weight: 700; cursor: pointer; }
+.ask button:hover { background: var(--amber); }
+.ask button:disabled { opacity: .6; cursor: default; }
+.ask :focus-visible, a:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+.small { color: var(--mist); font-size: var(--t-small); line-height: var(--lh-snug); }
+.news .small { margin: var(--s-2) 0 0; }
+.said { color: var(--amber); font-weight: 700; margin: var(--s-2) 0 0; }
+.said:empty, .trap { display: none; }
+.news.done .ask, .news.done label, .news.done .small { display: none; }
+a { color: var(--amber); }
+footer { text-align: center; padding-bottom: var(--s-5); }
+
 .snow { position: absolute; inset: 0 calc(var(--sway) * -1); pointer-events: none; animation: sway var(--d-sway) var(--ease-soft) infinite alternate; }
 .snow::before, .snow::after { content: ""; position: absolute; inset: calc(var(--tile) * -1) 0 0; background-size: var(--tile) var(--tile); animation: fall var(--d) var(--ease-even) infinite;
   background-image:
@@ -120,6 +139,11 @@ figure { margin: 0; }
 .film .frame { border-radius: var(--r-l); }
 .frame img { width: 100%; object-fit: cover; transition: transform var(--d-rise) var(--ease-out); }
 figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--lh-snug); margin-top: var(--s-2); }
+
+/* the short loops */
+.clips { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); }
+.clips video { width: 100%; aspect-ratio: var(--view-shape); object-fit: cover; }
+.clips figcaption { text-align: center; }
 
 /* the counts */
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); margin: 0; padding: var(--s-5) 0; border-block: var(--hair) solid var(--line); text-align: center; }
@@ -162,7 +186,7 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
 
 @media (max-width: 760px) {
   .hero-pic img { object-position: var(--hero-focus-phone) 50%; }
-  .two, .grid { grid-template-columns: 1fr; }
+  .two, .grid, .clips { grid-template-columns: 1fr; }
   .film { margin-top: var(--s-4); }
   .facts { grid-template-columns: repeat(2, 1fr); row-gap: var(--s-5); }
   .card { padding: var(--s-4); }
@@ -189,6 +213,14 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
     <div class="label">A game in the making</div>
     <p class="lead">Build a winter fair on a frozen river. Every fire earns. Every fire melts.</p>
     <div class="soon">Coming to Steam for PC and Mac</div>
+    <form class="news" method="POST" action="https://frost-fair-signup.netlify.app/thanks">
+      <input type="hidden" name="form-name" value="steam-news">
+      <p class="trap"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+      <label for="mail-1">Tell me when it is on Steam</label>
+      <div class="ask"><input id="mail-1" type="email" name="email" placeholder="Your email" required maxlength="254" autocomplete="email"><button>Tell me</button></div>
+      <p class="small">One email when the Steam page opens, one when the game is out. Nothing else. <a href="privacy.html">What we do with your address</a></p>
+      <p class="said" role="status"></p>
+    </form>
   </div>
 </header>
 
@@ -214,6 +246,35 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
     <figure class="film reveal">
       <div class="frame"><video src="img/wheel.mp4" poster="img/wheel.jpg" controls playsinline preload="none"></video></div>
       <figcaption>The big wheel: the star of the fair, and very slow to save.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap clips">
+    <figure class="reveal">
+      <div class="frame"><video class="loop" src="img/clip-grow.mp4" poster="img/clip-grow.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="The same fair on five nights: first a gingerbread stall and a fire, at last a carousel, a slide and a big wheel"></video></div>
+      <figcaption>From one stall to a whole fair, in a week.</figcaption>
+    </figure>
+    <figure class="reveal">
+      <div class="frame"><video class="loop" src="img/clip-crew.mp4" poster="img/clip-crew.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Leopold is carried by the collar from stall to stall and set down at the hot wine"></video></div>
+      <figcaption>Give everyone a place for the night.</figcaption>
+    </figure>
+    <figure class="reveal">
+      <div class="frame"><video class="loop" src="img/clip-evening.mp4" poster="img/clip-evening.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Guests at the gingerbread stall, on the carousel and on the dance floor"></video></div>
+      <figcaption>A good evening. Everyone is out.</figcaption>
+    </figure>
+    <figure class="reveal">
+      <div class="frame"><video class="loop" src="img/clip-fire.mp4" poster="img/clip-fire.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="The ice view turns red around a fire until it falls through"></video></div>
+      <figcaption>One fire too many, on thin ice.</figcaption>
+    </figure>
+    <figure class="reveal">
+      <div class="frame"><video class="loop" src="img/clip-stall.mp4" poster="img/clip-stall.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="The ice breaks up and the gingerbread stall tips into the river"></video></div>
+      <figcaption>There goes the gingerbread.</figcaption>
+    </figure>
+    <figure class="reveal">
+      <div class="frame"><video class="loop" src="img/clip-sauna.mp4" poster="img/clip-sauna.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="The sauna sinks through the ice"></video></div>
+      <figcaption>And the sauna.</figcaption>
     </figure>
   </div>
 </section>
@@ -303,12 +364,38 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
     <p>No timers that run while you are away. No daily rewards. No grinding. The game is saved every morning.</p>
     <p>Play with mouse and keys or with a controller, in English or Ukrainian, with text at three sizes.</p>
     <div class="soon">Coming to Steam for PC and Mac</div>
+    <form class="news" method="POST" action="https://frost-fair-signup.netlify.app/thanks">
+      <input type="hidden" name="form-name" value="steam-news">
+      <p class="trap"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+      <label for="mail-2">Tell me when it is on Steam</label>
+      <div class="ask"><input id="mail-2" type="email" name="email" placeholder="Your email" required maxlength="254" autocomplete="email"><button>Tell me</button></div>
+      <p class="small">One email when the Steam page opens, one when the game is out. Nothing else. <a href="privacy.html">What we do with your address</a></p>
+      <p class="said" role="status"></p>
+    </form>
   </div>
 </section>
 
+<footer class="wrap small">Olmi Bytes AB · <a href="mailto:hello@olmibytes.se">hello@olmibytes.se</a> · <a href="privacy.html">Privacy</a><br>Steam is a trademark of Valve Corporation.</footer>
+
 <script>
+// the sign-up: without scripts the form still works and lands on a thank-you page
+document.querySelectorAll(".news").forEach(form => form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const said = form.querySelector(".said"), button = form.querySelector("button");
+  button.disabled = true; said.textContent = "Sending…";
+  try {
+    const answer = await fetch(form.action, { method: "POST", body: new URLSearchParams(new FormData(form)) });
+    if (!answer.ok) throw answer.status;
+    form.classList.add("done"); said.textContent = "You are on the list. We will write when Frost Fair is on Steam.";
+  } catch { said.textContent = "That did not go through. Please try again, or write to hello@olmibytes.se."; }
+  button.disabled = false;
+}));
 (() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // the loops play only while in view; those who asked for less motion get a play button instead
+  const loops = document.querySelectorAll(".loop");
+  if (still || !("IntersectionObserver" in window)) loops.forEach(v => v.controls = true);
+  else { const watch = new IntersectionObserver(list => list.forEach(e => e.isIntersecting ? e.target.play().catch(() => { e.target.controls = true; }) : e.target.pause()), { threshold: .25 }); loops.forEach(v => watch.observe(v)); }
   const rising = document.querySelectorAll(".reveal");
   if (still || !("IntersectionObserver" in window)) { rising.forEach(e => e.classList.add("in")); return; }
   const seen = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }));
