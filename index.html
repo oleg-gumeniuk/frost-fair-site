@@ -46,7 +46,7 @@
   --wide: 1080px; --text: 33em; --lead-w: 19em;
   --hero-h: min(94svh, 900px);
   --film-w: 330px; --film-shape: 9 / 16; --shot-shape: 9 / 14; --view-shape: 16 / 9;
-  --news-w: 30em; --portrait: 76px; --sign-w: min(80vw, 540px); --hero-focus: 50%; --hero-focus-phone: 58%; --shot-phone: 68vw; --dot: 7px;
+  --news-w: 30em; --portrait: 76px; --sign-w: min(80vw, 540px); --hero-focus: 50%; --hero-focus-phone: 58%; --shot-phone: 68vw; --dot: 7px; --icon: 24px;
   --r-s: 10px; --r-m: 16px; --r-l: 22px;
   --hair: 1px;
   --shadow-text: 0 2px 6px var(--shade), 0 4px 34px var(--shade);
@@ -90,9 +90,10 @@ h2 { font-size: var(--t-h2); margin-bottom: var(--s-4); }
 
 /* the sign-up */
 .news { margin-top: var(--s-4); max-width: var(--news-w); padding: var(--s-4); border-radius: var(--r-m); border: var(--hair) solid var(--line-lit); background: var(--card); box-shadow: var(--shadow-glow); }
-.soon { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-2); margin-bottom: var(--s-3); }
+.soon { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-3); margin-bottom: var(--s-3); }
 .soon strong { font-size: var(--t-steam); line-height: var(--lh-tight); color: var(--amber); }
-.soon span { padding: 0 var(--s-2); border: var(--hair) solid var(--line-lit); border-radius: var(--r-s); font-size: var(--t-small); color: var(--cream); }
+.on { display: inline-flex; gap: var(--s-2); color: var(--cream); }
+.on svg { width: var(--icon); height: var(--icon); fill: currentColor; }
 .news label { display: block; font-weight: 700; margin-bottom: var(--s-1); }
 .ask { display: flex; gap: var(--s-2); }
 .ask input, .ask button { font: inherit; border-radius: var(--r-s); padding: var(--s-2) var(--s-3); border: var(--hair) solid var(--line-lit); }
@@ -217,6 +218,7 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><path id="win" d="M1.5 1.5h10v10h-10zM12.5 1.5h10v10h-10zM1.5 12.5h10v10h-10zM12.5 12.5h10v10h-10z"/><path id="mac" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
 
 <header class="hero">
   <div class="hero-pic"><img src="img/fair.jpg" srcset="img/fair-960.jpg 960w, img/fair.jpg 1920w" sizes="100vw" alt="A winter fair at dusk on a frozen river: a carousel, stalls and guests warming at fires" fetchpriority="high"></div>
@@ -229,7 +231,7 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
     <form class="news" method="POST" action="https://script.google.com/macros/s/AKfycbw4vJMGdduNuyuaz6QcieABTTc9-W0I-1twj0ttlRQASM-E6OogLFiNA5y33s4Fs0su1g/exec">
       <input type="hidden" name="plain" value="1">
       <p class="trap"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
-      <div class="soon"><strong>Coming to Steam</strong> <span>PC and Mac</span></div>
+      <div class="soon"><strong>Coming to Steam</strong> <span class="on" role="img" aria-label="for Windows and Mac"><svg viewBox="0 0 24 24"><use href="#win"/></svg><svg viewBox="0 0 24 24"><use href="#mac"/></svg></span></div>
       <label for="mail-1">Get an email when the page opens</label>
       <div class="ask"><input id="mail-1" type="email" name="email" placeholder="Your email" required maxlength="254" autocomplete="email"><button>Tell me</button></div>
       <p class="said" role="status"></p>
@@ -380,7 +382,7 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
     <form class="news" method="POST" action="https://script.google.com/macros/s/AKfycbw4vJMGdduNuyuaz6QcieABTTc9-W0I-1twj0ttlRQASM-E6OogLFiNA5y33s4Fs0su1g/exec">
       <input type="hidden" name="plain" value="1">
       <p class="trap"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
-      <div class="soon"><strong>Coming to Steam</strong> <span>PC and Mac</span></div>
+      <div class="soon"><strong>Coming to Steam</strong> <span class="on" role="img" aria-label="for Windows and Mac"><svg viewBox="0 0 24 24"><use href="#win"/></svg><svg viewBox="0 0 24 24"><use href="#mac"/></svg></span></div>
       <label for="mail-2">Get an email when the page opens</label>
       <div class="ask"><input id="mail-2" type="email" name="email" placeholder="Your email" required maxlength="254" autocomplete="email"><button>Tell me</button></div>
       <p class="said" role="status"></p>
