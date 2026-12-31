@@ -25,6 +25,7 @@
   --veil-low: color-mix(in srgb, var(--night) 68%, transparent);
   --shade: color-mix(in srgb, var(--night) 85%, transparent);
   --panel: color-mix(in srgb, var(--ice) 70%, var(--night));
+  --card: color-mix(in srgb, var(--night) 82%, transparent);
   --flake: color-mix(in srgb, var(--white) 70%, transparent);
   /* type */
   --font: "PT Serif", Georgia, serif;
@@ -34,6 +35,7 @@
   --t-lead: clamp(21px, 14px + 1.9vw, 38px);
   --t-h3: clamp(22px, 19px + .6vw, 26px);
   --t-h2: clamp(30px, 21px + 2.2vw, 46px);
+  --t-steam: clamp(24px, 18px + 1.6vw, 38px);
   --t-num: clamp(46px, 28px + 4.4vw, 78px);
   --lh-tight: 1.05; --lh-snug: 1.3; --lh-body: 1.6;
   --track: .14em;
@@ -52,14 +54,14 @@
   --shadow-glow: 0 0 60px var(--glow);
   --shadow-lift: 0 18px 44px var(--shade), 0 0 0 var(--hair) var(--line-lit), var(--shadow-glow);
   /* motion */
-  --d-fast: .3s; --d-rise: .9s; --d-drift: 40s; --d-pulse: 3.4s; --d-sway: 11s; --d-swing: 7s;
+  --d-fast: .3s; --d-rise: .9s; --d-drift: 40s; --d-sway: 11s; --d-swing: 7s;
   --d-snow-near: 13s; --d-snow-far: 24s;
   --stagger: 110ms;
   --ease-out: cubic-bezier(.2, .7, .2, 1); --ease-soft: ease-in-out; --ease-even: linear;
   --rise: 26px; --lift: -5px; --zoom: 1.045;
   --drift-zoom: 1.09; --drift-x: -1.5%; --drift-y: -1.2%; --parallax: .22;
   --sway: 26px; --tile-near: 460px; --tile-far: 300px; --flake-near: 1.5px; --flake-far: .9px; --flake-soft: .8px; --far-fade: .6;
-  --swing: .7deg; --pulse-low: .45; --pulse-grow: 1.35;
+  --swing: .7deg;
 }
 @font-face { font-family: "PT Serif"; src: url(fonts/PT_Serif-Web-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "PT Serif"; src: url(fonts/PT_Serif-Web-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
@@ -77,7 +79,7 @@ h2 { font-size: var(--t-h2); margin-bottom: var(--s-4); }
 .label { color: var(--mist); letter-spacing: var(--track); text-transform: uppercase; font-size: var(--t-small); }
 
 /* hero */
-.hero { position: relative; min-height: var(--hero-h); display: grid; align-items: end; overflow: hidden; }
+.hero { position: relative; min-height: var(--hero-h); display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; overflow: hidden; }
 .hero-pic, .hero .hero-pic img, .veil { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-pic img { object-fit: cover; object-position: var(--hero-focus) 50%; animation: drift var(--d-drift) var(--ease-soft) infinite alternate; }
 .veil { background: linear-gradient(180deg, var(--veil-top) 0%, var(--veil-mid) 45%, var(--veil-low) 80%, var(--night) 100%); }
@@ -85,11 +87,12 @@ h2 { font-size: var(--t-h2); margin-bottom: var(--s-4); }
 .sign { position: absolute; top: 0; left: 50%; width: var(--sign-w); margin-left: calc(var(--sign-w) / -2); transform-origin: 50% 0; transform: rotate(calc(var(--swing) * -1)); animation: swing var(--d-swing) var(--ease-soft) infinite alternate; filter: drop-shadow(var(--shadow-sign)); }
 .sign img { width: 100%; }
 .lead { font-size: var(--t-lead); color: var(--amber); margin-top: var(--s-2); max-width: var(--lead-w); line-height: var(--lh-snug); text-shadow: var(--shadow-text); text-wrap: balance; }
-.soon { display: flex; align-items: center; gap: var(--s-2); margin-top: var(--s-4); color: var(--cream); }
-.soon::before { content: ""; flex: none; width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--ember); box-shadow: 0 0 var(--s-3) var(--ember); animation: pulse var(--d-pulse) var(--ease-soft) infinite alternate; }
 
 /* the sign-up */
-.news { margin-top: var(--s-4); max-width: var(--news-w); }
+.news { margin-top: var(--s-4); max-width: var(--news-w); padding: var(--s-4); border-radius: var(--r-m); border: var(--hair) solid var(--line-lit); background: var(--card); box-shadow: var(--shadow-glow); }
+.soon { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-2); margin-bottom: var(--s-3); }
+.soon strong { font-size: var(--t-steam); line-height: var(--lh-tight); color: var(--amber); }
+.soon span { padding: 0 var(--s-2); border: var(--hair) solid var(--line-lit); border-radius: var(--r-s); font-size: var(--t-small); color: var(--cream); }
 .news label { display: block; font-weight: 700; margin-bottom: var(--s-1); }
 .ask { display: flex; gap: var(--s-2); }
 .ask input, .ask button { font: inherit; border-radius: var(--r-s); padding: var(--s-2) var(--s-3); border: var(--hair) solid var(--line-lit); }
@@ -110,6 +113,7 @@ h2 { font-size: var(--t-h2); margin-bottom: var(--s-4); }
 .said { color: var(--amber); font-weight: 700; margin: var(--s-2) 0 0; }
 .said:empty, .trap { display: none; }
 .news.done .ask, .news.done label, .news.done .small { display: none; }
+.news.done .said { margin: 0; }
 a { color: var(--amber); }
 footer { text-align: center; padding-bottom: var(--s-5); }
 .follow { color: var(--cream); font-size: var(--t-body); margin-bottom: var(--s-4); }
@@ -132,7 +136,6 @@ footer { text-align: center; padding-bottom: var(--s-5); }
 @keyframes fall { to { transform: translate3d(0, var(--tile), 0); } }
 @keyframes swing { to { transform: rotate(var(--swing)); } }
 @keyframes sway { to { transform: translate3d(var(--sway), 0, 0); } }
-@keyframes pulse { from { opacity: var(--pulse-low); } to { opacity: 1; transform: scale(var(--pulse-grow)); } }
 
 /* the question, the film */
 .two { display: grid; grid-template-columns: 1.2fr .8fr; gap: var(--gap); align-items: center; }
@@ -178,7 +181,7 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
 .calm { text-align: center; padding-bottom: var(--section); }
 .calm .wrap > * { max-width: var(--text); margin-inline: auto; }
 .calm p { color: var(--mist); }
-.calm .soon { justify-content: center; margin-top: var(--s-5); }
+.calm .soon { justify-content: center; }
 
 @media (hover: hover) {
   .card:hover { transform: translateY(var(--lift)); box-shadow: var(--shadow-lift); }
@@ -196,6 +199,7 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
   .hero-pic img { object-position: var(--hero-focus-phone) 50%; }
   .two, .grid, .clips { grid-template-columns: 1fr; }
   .film { margin-top: var(--s-4); }
+  .news { padding: var(--s-3); }
   .facts { grid-template-columns: repeat(2, 1fr); row-gap: var(--s-5); }
   .card { padding: var(--s-4); }
   .shots { max-width: none; padding-inline: var(--gap); grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: var(--shot-phone); gap: var(--s-3); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gap); scrollbar-width: none; }
@@ -204,7 +208,7 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
 
 @media (prefers-reduced-motion: reduce) {
   .snow { display: none; }
-  .hero-pic img, .soon::before, .sign { animation: none; transform: none; }
+  .hero-pic img, .sign { animation: none; transform: none; }
   .busy .ask button { color: inherit; opacity: .6; }
   .busy .ask button::after { display: none; }
   .js .reveal { opacity: 1; transform: none; }
@@ -222,11 +226,11 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
   <div class="wrap">
     <div class="label">A game in the making</div>
     <p class="lead">Build a winter fair on a frozen river. Every fire earns. Every fire melts.</p>
-    <div class="soon">Coming to Steam for PC and Mac</div>
     <form class="news" method="POST" action="https://script.google.com/macros/s/AKfycbw4vJMGdduNuyuaz6QcieABTTc9-W0I-1twj0ttlRQASM-E6OogLFiNA5y33s4Fs0su1g/exec">
       <input type="hidden" name="plain" value="1">
       <p class="trap"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
-      <label for="mail-1">Tell me when it is on Steam</label>
+      <div class="soon"><strong>Coming to Steam</strong> <span>PC and Mac</span></div>
+      <label for="mail-1">Get an email when the page opens</label>
       <div class="ask"><input id="mail-1" type="email" name="email" placeholder="Your email" required maxlength="254" autocomplete="email"><button>Tell me</button></div>
       <p class="said" role="status"></p>
       <p class="small">First an email to confirm your address. Then one when the Steam page opens, and one when the game is out. <a href="privacy.html">What we do with your address</a></p>
@@ -373,11 +377,11 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
     <h2>Take your time</h2>
     <p>No timers that run while you are away. No daily rewards. No grinding. The game is saved every morning.</p>
     <p>Play with mouse and keys or with a controller, in English or Ukrainian, with text at three sizes.</p>
-    <div class="soon">Coming to Steam for PC and Mac</div>
     <form class="news" method="POST" action="https://script.google.com/macros/s/AKfycbw4vJMGdduNuyuaz6QcieABTTc9-W0I-1twj0ttlRQASM-E6OogLFiNA5y33s4Fs0su1g/exec">
       <input type="hidden" name="plain" value="1">
       <p class="trap"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
-      <label for="mail-2">Tell me when it is on Steam</label>
+      <div class="soon"><strong>Coming to Steam</strong> <span>PC and Mac</span></div>
+      <label for="mail-2">Get an email when the page opens</label>
       <div class="ask"><input id="mail-2" type="email" name="email" placeholder="Your email" required maxlength="254" autocomplete="email"><button>Tell me</button></div>
       <p class="said" role="status"></p>
       <p class="small">First an email to confirm your address. Then one when the Steam page opens, and one when the game is out. <a href="privacy.html">What we do with your address</a></p>
