@@ -76,10 +76,10 @@ function write_(p, now) {
   const yes = SITE + '/confirm.html#yes=' + p.token, no = SITE + '/confirm.html#no=' + p.token;
   const text = `Hello,
 
-You asked us to tell you when Frost Fair is on Steam. Please confirm that this is your address:
+You joined the waiting list for Frost Fair. Please confirm that this is your address:
 ${yes}
 
-After that we write twice: when the Steam page opens, and when the game is out.
+After that we write three times: when you can wishlist it on Steam, when the demo is out, and when early access starts.
 
 If it was not you, do nothing. We delete your address within about a month.
 To be taken off the list at any time: ${no}
@@ -88,9 +88,9 @@ Olmi Bytes AB, Sweden
 ${FROM}`;
   const html = `<div style="background:#0a1228;padding:32px 16px"><div style="max-width:480px;margin:0 auto;color:#fff6e4;font:17px/1.6 Georgia,serif">
 <p style="font-size:26px;font-weight:bold;margin:0 0 16px;color:#ffd9a0">Frost Fair</p>
-<p>You asked us to tell you when Frost Fair is on Steam. Please confirm that this is your address.</p>
-<p style="margin:24px 0"><a href="${yes}" style="background:#ffb057;color:#0a1228;font-weight:bold;text-decoration:none;padding:12px 22px;border-radius:10px;display:inline-block">Yes, tell me</a></p>
-<p>After that we write twice: when the Steam page opens, and when the game is out.</p>
+<p>You joined the waiting list for Frost Fair. Please confirm that this is your address.</p>
+<p style="margin:24px 0"><a href="${yes}" style="background:#ffb057;color:#0a1228;font-weight:bold;text-decoration:none;padding:12px 22px;border-radius:10px;display:inline-block">Yes, put me on the list</a></p>
+<p>After that we write three times: when you can wishlist it on Steam, when the demo is out, and when early access starts.</p>
 <p style="font-size:14px;color:#c9d3e6">If it was not you, do nothing. We delete your address within about a month.<br><a href="${no}" style="color:#c9d3e6">Take me off the list</a></p>
 <p style="font-size:14px;color:#c9d3e6">Olmi Bytes AB, Sweden · ${FROM}</p>
 </div></div>`;

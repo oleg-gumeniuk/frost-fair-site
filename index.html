@@ -25,13 +25,14 @@
   --veil-low: color-mix(in srgb, var(--night) 68%, transparent);
   --shade: color-mix(in srgb, var(--night) 85%, transparent);
   --panel: color-mix(in srgb, var(--ice) 70%, var(--night));
+  --card: color-mix(in srgb, var(--night) 82%, transparent);
   --flake: color-mix(in srgb, var(--white) 70%, transparent);
   /* type */
-  --font: "PT Serif", Georgia, serif;
+  --font: "PT Serif", Georgia, serif; --font-sign: "Roboto Slab", "PT Serif", Georgia, serif;   /* the sign's own letters, for headings */
   --t-small: 15px;
   --t-body: clamp(17px, 15px + .45vw, 19px);
   --t-quote: clamp(18px, 16px + .5vw, 21px);
-  --t-lead: clamp(21px, 14px + 1.9vw, 38px);
+  --t-lead: clamp(18px, 11px + 2.1vw, 38px);
   --t-h3: clamp(22px, 19px + .6vw, 26px);
   --t-h2: clamp(30px, 21px + 2.2vw, 46px);
   --t-num: clamp(46px, 28px + 4.4vw, 78px);
@@ -44,7 +45,7 @@
   --wide: 1080px; --text: 33em; --lead-w: 19em;
   --hero-h: min(94svh, 900px);
   --film-w: 330px; --film-shape: 9 / 16; --shot-shape: 9 / 14; --view-shape: 16 / 9;
-  --news-w: 30em; --portrait: 76px; --sign-w: min(80vw, 540px); --hero-focus: 50%; --hero-focus-phone: 58%; --shot-phone: 68vw; --dot: 7px;
+  --news-w: 30em; --portrait: 76px; --sign-w: min(80vw, 540px); --hero-focus: 50%; --hero-focus-phone: 58%; --shot-phone: 68vw; --dot: 7px; --icon: 20px;
   --r-s: 10px; --r-m: 16px; --r-l: 22px;
   --hair: 1px;
   --shadow-text: 0 2px 6px var(--shade), 0 4px 34px var(--shade);
@@ -52,21 +53,23 @@
   --shadow-glow: 0 0 60px var(--glow);
   --shadow-lift: 0 18px 44px var(--shade), 0 0 0 var(--hair) var(--line-lit), var(--shadow-glow);
   /* motion */
-  --d-fast: .3s; --d-rise: .9s; --d-drift: 40s; --d-pulse: 3.4s; --d-sway: 11s; --d-swing: 7s;
+  --d-fast: .3s; --d-rise: .9s; --d-drift: 40s; --d-sway: 11s; --d-swing: 7s;
   --d-snow-near: 13s; --d-snow-far: 24s;
   --stagger: 110ms;
   --ease-out: cubic-bezier(.2, .7, .2, 1); --ease-soft: ease-in-out; --ease-even: linear;
   --rise: 26px; --lift: -5px; --zoom: 1.045;
   --drift-zoom: 1.09; --drift-x: -1.5%; --drift-y: -1.2%; --parallax: .22;
   --sway: 26px; --tile-near: 460px; --tile-far: 300px; --flake-near: 1.5px; --flake-far: .9px; --flake-soft: .8px; --far-fade: .6;
-  --swing: .7deg; --pulse-low: .45; --pulse-grow: 1.35;
+  --swing: .7deg;
 }
+@font-face { font-family: "Roboto Slab"; src: url(fonts/RobotoSlab-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "PT Serif"; src: url(fonts/PT_Serif-Web-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "PT Serif"; src: url(fonts/PT_Serif-Web-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--night); color: var(--cream); font: 400 var(--t-body)/var(--lh-body) var(--font); overflow-x: hidden; }
+h1, h2, h3, .lead, .soon strong { font-family: var(--font-sign); }
 h1, h2, h3 { font-weight: 700; line-height: var(--lh-tight); margin: 0; text-wrap: balance; }
 p { margin: 0 0 1em; }
 p:last-child { margin-bottom: 0; }
@@ -77,25 +80,28 @@ h2 { font-size: var(--t-h2); margin-bottom: var(--s-4); }
 .label { color: var(--mist); letter-spacing: var(--track); text-transform: uppercase; font-size: var(--t-small); }
 
 /* hero */
-.hero { position: relative; min-height: var(--hero-h); display: grid; align-items: end; overflow: hidden; }
+.hero { position: relative; min-height: var(--hero-h); display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; overflow: hidden; }
 .hero-pic, .hero .hero-pic img, .veil { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-pic img { object-fit: cover; object-position: var(--hero-focus) 50%; animation: drift var(--d-drift) var(--ease-soft) infinite alternate; }
 .veil { background: linear-gradient(180deg, var(--veil-top) 0%, var(--veil-mid) 45%, var(--veil-low) 80%, var(--night) 100%); }
 .hero .wrap { position: relative; width: 100%; padding-bottom: var(--gap); }
 .sign { position: absolute; top: 0; left: 50%; width: var(--sign-w); margin-left: calc(var(--sign-w) / -2); transform-origin: 50% 0; transform: rotate(calc(var(--swing) * -1)); animation: swing var(--d-swing) var(--ease-soft) infinite alternate; filter: drop-shadow(var(--shadow-sign)); }
 .sign img { width: 100%; }
-.lead { font-size: var(--t-lead); color: var(--amber); margin-top: var(--s-2); max-width: var(--lead-w); line-height: var(--lh-snug); text-shadow: var(--shadow-text); text-wrap: balance; }
-.soon { display: flex; align-items: center; gap: var(--s-2); margin-top: var(--s-4); color: var(--cream); }
-.soon::before { content: ""; flex: none; width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--ember); box-shadow: 0 0 var(--s-3) var(--ember); animation: pulse var(--d-pulse) var(--ease-soft) infinite alternate; }
+.lead { font-weight: 600; font-size: var(--t-lead); color: var(--amber); margin-top: var(--s-2); max-width: var(--lead-w); line-height: var(--lh-snug); text-shadow: var(--shadow-text); text-wrap: balance; }
 
 /* the sign-up */
-.news { margin-top: var(--s-4); max-width: var(--news-w); }
+.news { margin-top: var(--s-4); max-width: var(--news-w); padding: var(--s-4); border-radius: var(--r-m); border: var(--hair) solid var(--line-lit); background: var(--card); box-shadow: var(--shadow-glow); }
+.soon { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-3); margin-bottom: var(--s-3); }
+.soon img { width: auto; height: 50px; margin: var(--s-1) var(--s-3) var(--s-1) 0; }   /* Valve's own file and smallest size; keep the space around it */
+.soon strong { display: block; line-height: var(--lh-snug); }
+.on { display: flex; margin-top: var(--s-1); gap: var(--s-2); color: var(--cream); }
+.on svg { width: var(--icon); height: var(--icon); fill: currentColor; }
 .news label { display: block; font-weight: 700; margin-bottom: var(--s-1); }
 .ask { display: flex; gap: var(--s-2); }
-.ask input, .ask button { font: inherit; border-radius: var(--r-s); padding: var(--s-2) var(--s-3); border: var(--hair) solid var(--line-lit); }
+.ask input, .ask button { font-size: inherit; font-family: inherit; line-height: inherit; border-radius: var(--r-s); padding: var(--s-2) var(--s-3); border: var(--hair) solid var(--line-lit); }
 .ask input { flex: 1; min-width: 0; background: var(--shade); color: var(--cream); }
 .ask input::placeholder { color: var(--mist); opacity: 1; }
-.ask button { flex: none; background: var(--ember); color: var(--night); font-weight: 700; cursor: pointer; }
+.ask button { font-family: var(--font-sign); flex: none; background: var(--ember); color: var(--night); font-weight: 700; cursor: pointer; }
 .ask button:hover { background: var(--amber); }
 .ask button { position: relative; }
 .ask button:disabled { cursor: wait; }
@@ -110,6 +116,7 @@ h2 { font-size: var(--t-h2); margin-bottom: var(--s-4); }
 .said { color: var(--amber); font-weight: 700; margin: var(--s-2) 0 0; }
 .said:empty, .trap { display: none; }
 .news.done .ask, .news.done label, .news.done .small { display: none; }
+.news.done .said { margin: 0; }
 a { color: var(--amber); }
 footer { text-align: center; padding-bottom: var(--s-5); }
 .follow { color: var(--cream); font-size: var(--t-body); margin-bottom: var(--s-4); }
@@ -132,7 +139,6 @@ footer { text-align: center; padding-bottom: var(--s-5); }
 @keyframes fall { to { transform: translate3d(0, var(--tile), 0); } }
 @keyframes swing { to { transform: rotate(var(--swing)); } }
 @keyframes sway { to { transform: translate3d(var(--sway), 0, 0); } }
-@keyframes pulse { from { opacity: var(--pulse-low); } to { opacity: 1; transform: scale(var(--pulse-grow)); } }
 
 /* the question, the film */
 .two { display: grid; grid-template-columns: 1.2fr .8fr; gap: var(--gap); align-items: center; }
@@ -178,7 +184,7 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
 .calm { text-align: center; padding-bottom: var(--section); }
 .calm .wrap > * { max-width: var(--text); margin-inline: auto; }
 .calm p { color: var(--mist); }
-.calm .soon { justify-content: center; margin-top: var(--s-5); }
+.calm .soon { justify-content: center; }
 
 @media (hover: hover) {
   .card:hover { transform: translateY(var(--lift)); box-shadow: var(--shadow-lift); }
@@ -196,6 +202,7 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
   .hero-pic img { object-position: var(--hero-focus-phone) 50%; }
   .two, .grid, .clips { grid-template-columns: 1fr; }
   .film { margin-top: var(--s-4); }
+  .news { padding: var(--s-3); }
   .facts { grid-template-columns: repeat(2, 1fr); row-gap: var(--s-5); }
   .card { padding: var(--s-4); }
   .shots { max-width: none; padding-inline: var(--gap); grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: var(--shot-phone); gap: var(--s-3); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gap); scrollbar-width: none; }
@@ -204,7 +211,7 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
 
 @media (prefers-reduced-motion: reduce) {
   .snow { display: none; }
-  .hero-pic img, .soon::before, .sign { animation: none; transform: none; }
+  .hero-pic img, .sign { animation: none; transform: none; }
   .busy .ask button { color: inherit; opacity: .6; }
   .busy .ask button::after { display: none; }
   .js .reveal { opacity: 1; transform: none; }
@@ -213,6 +220,7 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><path id="win" d="M1.5 1.5h10v10h-10zM12.5 1.5h10v10h-10zM1.5 12.5h10v10h-10zM12.5 12.5h10v10h-10z"/><path id="mac" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
 
 <header class="hero">
   <div class="hero-pic"><img src="img/fair.jpg" srcset="img/fair-960.jpg 960w, img/fair.jpg 1920w" sizes="100vw" alt="A winter fair at dusk on a frozen river: a carousel, stalls and guests warming at fires" fetchpriority="high"></div>
@@ -222,14 +230,14 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
   <div class="wrap">
     <div class="label">A game in the making</div>
     <p class="lead">Build a winter fair on a frozen river. Every fire earns. Every fire melts.</p>
-    <div class="soon">Coming to Steam for PC and Mac</div>
     <form class="news" method="POST" action="https://script.google.com/macros/s/AKfycbw4vJMGdduNuyuaz6QcieABTTc9-W0I-1twj0ttlRQASM-E6OogLFiNA5y33s4Fs0su1g/exec">
       <input type="hidden" name="plain" value="1">
       <p class="trap"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
-      <label for="mail-1">Tell me when it is on Steam</label>
-      <div class="ask"><input id="mail-1" type="email" name="email" placeholder="Your email" required maxlength="254" autocomplete="email"><button>Tell me</button></div>
+      <div class="soon"><img src="img/steam-logo.svg" alt="Steam" width="166" height="50"><div><strong>Coming soon</strong><span class="on" role="img" aria-label="for Windows and Mac"><svg viewBox="0 0 24 24"><use href="#win"/></svg><svg viewBox="0 0 24 24"><use href="#mac"/></svg></span></div></div>
+      <label for="mail-1">Join the waiting list</label>
+      <div class="ask"><input id="mail-1" type="email" name="email" placeholder="Your email" required maxlength="254" autocomplete="email"><button>Join</button></div>
       <p class="said" role="status"></p>
-      <p class="small">First an email to confirm your address. Then one when the Steam page opens, and one when the game is out. <a href="privacy.html">What we do with your address</a></p>
+      <p class="small">We email you when you can wishlist it on Steam, when the demo is out, and when early access starts. First you get an email to confirm your address. <a href="privacy.html">What we do with your address</a></p>
     </form>
   </div>
 </header>
@@ -373,14 +381,14 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
     <h2>Take your time</h2>
     <p>No timers that run while you are away. No daily rewards. No grinding. The game is saved every morning.</p>
     <p>Play with mouse and keys or with a controller, in English or Ukrainian, with text at three sizes.</p>
-    <div class="soon">Coming to Steam for PC and Mac</div>
     <form class="news" method="POST" action="https://script.google.com/macros/s/AKfycbw4vJMGdduNuyuaz6QcieABTTc9-W0I-1twj0ttlRQASM-E6OogLFiNA5y33s4Fs0su1g/exec">
       <input type="hidden" name="plain" value="1">
       <p class="trap"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
-      <label for="mail-2">Tell me when it is on Steam</label>
-      <div class="ask"><input id="mail-2" type="email" name="email" placeholder="Your email" required maxlength="254" autocomplete="email"><button>Tell me</button></div>
+      <div class="soon"><img src="img/steam-logo.svg" alt="Steam" width="166" height="50"><div><strong>Coming soon</strong><span class="on" role="img" aria-label="for Windows and Mac"><svg viewBox="0 0 24 24"><use href="#win"/></svg><svg viewBox="0 0 24 24"><use href="#mac"/></svg></span></div></div>
+      <label for="mail-2">Join the waiting list</label>
+      <div class="ask"><input id="mail-2" type="email" name="email" placeholder="Your email" required maxlength="254" autocomplete="email"><button>Join</button></div>
       <p class="said" role="status"></p>
-      <p class="small">First an email to confirm your address. Then one when the Steam page opens, and one when the game is out. <a href="privacy.html">What we do with your address</a></p>
+      <p class="small">We email you when you can wishlist it on Steam, when the demo is out, and when early access starts. First you get an email to confirm your address. <a href="privacy.html">What we do with your address</a></p>
     </form>
   </div>
 </section>
@@ -393,7 +401,7 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
     <a href="https://www.facebook.com/profile.php?id=61598090105192" rel="me noopener">Facebook</a>
     <a href="https://x.com/frostfairgame" rel="me noopener">X</a>
   </p>
-  Olmi Bytes AB · <a href="mailto:hello@olmibytes.se">hello@olmibytes.se</a> · <a href="privacy.html">Privacy</a><br>Steam is a trademark of Valve Corporation.</footer>
+  Olmi Bytes AB · <a href="mailto:hello@olmibytes.se">hello@olmibytes.se</a> · <a href="privacy.html">Privacy</a><br>©2026 Valve Corporation. Steam and the Steam logo are trademarks and/or registered trademarks of Valve Corporation in the U.S. and/or other countries.</footer>
 
 <script>
 // the sign-up goes to a Google Sheet, see steam-list; without scripts the form still works and shows a plain answer
