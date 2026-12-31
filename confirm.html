@@ -40,7 +40,7 @@ const failed = () => say("That did not go through", "Please try again, or write 
 async function yes() {
   say("One moment…", "");
   try {
-    if (await post()) say("You are on the list", "We will write when Frost Fair is on Steam.");
+    if (await post()) say("You are on the list", "We will write when you can wishlist Frost Fair on Steam, when the demo is out, and when early access starts.");
     else say("This link no longer works", "The address was taken off the list, or the link is more than a month old. You are welcome to sign up again.");
   } catch { failed(); }
 }

@@ -28,11 +28,11 @@
   --card: color-mix(in srgb, var(--night) 82%, transparent);
   --flake: color-mix(in srgb, var(--white) 70%, transparent);
   /* type */
-  --font: "PT Serif", Georgia, serif;
+  --font: "PT Serif", Georgia, serif; --font-sign: "Roboto Slab", "PT Serif", Georgia, serif;   /* the sign's own letters, for headings */
   --t-small: 15px;
   --t-body: clamp(17px, 15px + .45vw, 19px);
   --t-quote: clamp(18px, 16px + .5vw, 21px);
-  --t-lead: clamp(21px, 14px + 1.9vw, 38px);
+  --t-lead: clamp(18px, 11px + 2.1vw, 38px);
   --t-h3: clamp(22px, 19px + .6vw, 26px);
   --t-h2: clamp(30px, 21px + 2.2vw, 46px);
   --t-steam: clamp(24px, 18px + 1.6vw, 38px);
@@ -63,12 +63,14 @@
   --sway: 26px; --tile-near: 460px; --tile-far: 300px; --flake-near: 1.5px; --flake-far: .9px; --flake-soft: .8px; --far-fade: .6;
   --swing: .7deg;
 }
+@font-face { font-family: "Roboto Slab"; src: url(fonts/RobotoSlab-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "PT Serif"; src: url(fonts/PT_Serif-Web-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "PT Serif"; src: url(fonts/PT_Serif-Web-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--night); color: var(--cream); font: 400 var(--t-body)/var(--lh-body) var(--font); overflow-x: hidden; }
+h1, h2, h3, .lead, .soon strong { font-family: var(--font-sign); }
 h1, h2, h3 { font-weight: 700; line-height: var(--lh-tight); margin: 0; text-wrap: balance; }
 p { margin: 0 0 1em; }
 p:last-child { margin-bottom: 0; }
@@ -86,7 +88,7 @@ h2 { font-size: var(--t-h2); margin-bottom: var(--s-4); }
 .hero .wrap { position: relative; width: 100%; padding-bottom: var(--gap); }
 .sign { position: absolute; top: 0; left: 50%; width: var(--sign-w); margin-left: calc(var(--sign-w) / -2); transform-origin: 50% 0; transform: rotate(calc(var(--swing) * -1)); animation: swing var(--d-swing) var(--ease-soft) infinite alternate; filter: drop-shadow(var(--shadow-sign)); }
 .sign img { width: 100%; }
-.lead { font-size: var(--t-lead); color: var(--amber); margin-top: var(--s-2); max-width: var(--lead-w); line-height: var(--lh-snug); text-shadow: var(--shadow-text); text-wrap: balance; }
+.lead { font-weight: 600; font-size: var(--t-lead); color: var(--amber); margin-top: var(--s-2); max-width: var(--lead-w); line-height: var(--lh-snug); text-shadow: var(--shadow-text); text-wrap: balance; }
 
 /* the sign-up */
 .news { margin-top: var(--s-4); max-width: var(--news-w); padding: var(--s-4); border-radius: var(--r-m); border: var(--hair) solid var(--line-lit); background: var(--card); box-shadow: var(--shadow-glow); }
@@ -96,10 +98,10 @@ h2 { font-size: var(--t-h2); margin-bottom: var(--s-4); }
 .on svg { width: var(--icon); height: var(--icon); fill: currentColor; }
 .news label { display: block; font-weight: 700; margin-bottom: var(--s-1); }
 .ask { display: flex; gap: var(--s-2); }
-.ask input, .ask button { font: inherit; border-radius: var(--r-s); padding: var(--s-2) var(--s-3); border: var(--hair) solid var(--line-lit); }
+.ask input, .ask button { font-size: inherit; font-family: inherit; line-height: inherit; border-radius: var(--r-s); padding: var(--s-2) var(--s-3); border: var(--hair) solid var(--line-lit); }
 .ask input { flex: 1; min-width: 0; background: var(--shade); color: var(--cream); }
 .ask input::placeholder { color: var(--mist); opacity: 1; }
-.ask button { flex: none; background: var(--ember); color: var(--night); font-weight: 700; cursor: pointer; }
+.ask button { font-family: var(--font-sign); flex: none; background: var(--ember); color: var(--night); font-weight: 700; cursor: pointer; }
 .ask button:hover { background: var(--amber); }
 .ask button { position: relative; }
 .ask button:disabled { cursor: wait; }
@@ -232,10 +234,10 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
       <input type="hidden" name="plain" value="1">
       <p class="trap"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
       <div class="soon"><strong>Coming to Steam</strong> <span class="on" role="img" aria-label="for Windows and Mac"><svg viewBox="0 0 24 24"><use href="#win"/></svg><svg viewBox="0 0 24 24"><use href="#mac"/></svg></span></div>
-      <label for="mail-1">Get an email when the page opens</label>
-      <div class="ask"><input id="mail-1" type="email" name="email" placeholder="Your email" required maxlength="254" autocomplete="email"><button>Tell me</button></div>
+      <label for="mail-1">Join the waiting list</label>
+      <div class="ask"><input id="mail-1" type="email" name="email" placeholder="Your email" required maxlength="254" autocomplete="email"><button>Join</button></div>
       <p class="said" role="status"></p>
-      <p class="small">First an email to confirm your address. Then one when the Steam page opens, and one when the game is out. <a href="privacy.html">What we do with your address</a></p>
+      <p class="small">We email you when you can wishlist it on Steam, when the demo is out, and when early access starts. First you get an email to confirm your address. <a href="privacy.html">What we do with your address</a></p>
     </form>
   </div>
 </header>
@@ -383,10 +385,10 @@ figcaption { color: var(--mist); font-size: var(--t-small); line-height: var(--l
       <input type="hidden" name="plain" value="1">
       <p class="trap"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
       <div class="soon"><strong>Coming to Steam</strong> <span class="on" role="img" aria-label="for Windows and Mac"><svg viewBox="0 0 24 24"><use href="#win"/></svg><svg viewBox="0 0 24 24"><use href="#mac"/></svg></span></div>
-      <label for="mail-2">Get an email when the page opens</label>
-      <div class="ask"><input id="mail-2" type="email" name="email" placeholder="Your email" required maxlength="254" autocomplete="email"><button>Tell me</button></div>
+      <label for="mail-2">Join the waiting list</label>
+      <div class="ask"><input id="mail-2" type="email" name="email" placeholder="Your email" required maxlength="254" autocomplete="email"><button>Join</button></div>
       <p class="said" role="status"></p>
-      <p class="small">First an email to confirm your address. Then one when the Steam page opens, and one when the game is out. <a href="privacy.html">What we do with your address</a></p>
+      <p class="small">We email you when you can wishlist it on Steam, when the demo is out, and when early access starts. First you get an email to confirm your address. <a href="privacy.html">What we do with your address</a></p>
     </form>
   </div>
 </section>
